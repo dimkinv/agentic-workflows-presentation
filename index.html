@@ -7,20 +7,395 @@
 			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 		/>
 
-		<title>reveal.js</title>
+		<title>AI Tools for Data Analysts</title>
 
 		<link rel="stylesheet" href="dist/reset.css" />
 		<link rel="stylesheet" href="dist/reveal.css" />
-		<link rel="stylesheet" href="dist/theme/black.css" />
+		<link rel="stylesheet" href="dist/theme/white.css" />
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
+		<style>
+			:root {
+				--accent: #0f766e;
+				--soft: #e6f4f1;
+				--ink: #16302b;
+				--muted: #5f6b68;
+			}
+
+			.reveal {
+				color: var(--ink);
+			}
+
+			.reveal .slides section {
+				text-align: left;
+			}
+
+			.reveal h1,
+			.reveal h2,
+			.reveal h3 {
+				text-transform: none;
+				letter-spacing: -0.03em;
+			}
+
+			.reveal h1 {
+				font-size: 2.4em;
+			}
+
+			.reveal h2 {
+				font-size: 1.8em;
+				margin-bottom: 0.3em;
+			}
+
+			.reveal p,
+			.reveal li {
+				font-size: 0.9em;
+			}
+
+			.reveal ul {
+				margin-left: 1em;
+			}
+
+			.kicker {
+				display: inline-block;
+				padding: 0.18em 0.65em;
+				margin-bottom: 0.9em;
+				border-radius: 999px;
+				background: var(--soft);
+				color: var(--accent);
+				font-size: 0.42em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.muted {
+				color: var(--muted);
+			}
+
+			.lead {
+				font-size: 1.05em;
+				max-width: 13em;
+			}
+
+			.columns {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.2rem;
+				align-items: start;
+			}
+
+			.card {
+				padding: 0.9em 1em;
+				border: 1px solid rgba(15, 118, 110, 0.18);
+				border-radius: 20px;
+				background: rgba(230, 244, 241, 0.45);
+			}
+
+			.card h3 {
+				margin-top: 0;
+			}
+
+			.image-placeholder {
+				margin-top: 1em;
+				padding: 1.2em;
+				border: 2px dashed rgba(15, 118, 110, 0.45);
+				border-radius: 18px;
+				background: linear-gradient(135deg, rgba(230, 244, 241, 0.8), rgba(255, 255, 255, 0.92));
+				color: var(--muted);
+				font-size: 0.62em;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+
+			.compare-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 0.9rem;
+				margin-top: 1em;
+			}
+
+			.compare-grid .card {
+				min-height: 8.2em;
+			}
+
+			@media (max-width: 900px) {
+				.columns,
+				.compare-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<div class="reveal">
 			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
+				<section>
+					<span class="kicker">1 Hour Session</span>
+					<h1>AI Tools for Data Analysts</h1>
+					<p class="lead">A practical tour from LLM basics to agents, tools, skills, MCP, and one end-to-end workflow.</p>
+					<p class="muted">Minimal-text structure for a live talk.</p>
+				</section>
+
+				<section>
+					<h2>Session Flow</h2>
+					<div class="columns">
+						<div class="card">
+							<h3>1. Foundations</h3>
+							<p>What changed, context, limitations</p>
+						</div>
+						<div class="card">
+							<h3>2. From LLM to Agent</h3>
+							<p>Agent loop, harness vs model</p>
+						</div>
+						<div class="card">
+							<h3>3. Tooling Layer</h3>
+							<p>Tools, skills, MCP</p>
+						</div>
+						<div class="card">
+							<h3>4. Real Systems</h3>
+							<p>OpenClaw, Hermes, comparison</p>
+						</div>
+						<div class="card">
+							<h3>5. Demo</h3>
+							<p>Task in, reasoning and tools, result out</p>
+						</div>
+						<div class="card">
+							<h3>6. Wrap-Up</h3>
+							<p>Key takeaways and Q&amp;A</p>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 1</span>
+						<h2>Foundations</h2>
+						<p class="lead">Start by reframing what modern AI systems are, and what they are not.</p>
+					</section>
+					<section>
+						<h2>What Changed in AI</h2>
+						<ul>
+							<li>From static models to interactive systems</li>
+							<li>LLMs as general language interfaces</li>
+							<li>Reasoning vs non-reasoning models</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: timeline or simple model landscape visual</div>
+					</section>
+					<section>
+						<h2>Context and Limitations</h2>
+						<ul>
+							<li>Context window is finite</li>
+							<li>Hallucinations are a system risk</li>
+							<li>Base models are stateless</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: context window diagram or failure modes visual</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 2</span>
+						<h2>From LLM to Agent</h2>
+						<p class="lead">The model is only one component. The useful behavior comes from the loop around it.</p>
+					</section>
+					<section>
+						<h2>What Is an Agent?</h2>
+						<ul>
+							<li>Goal-directed system</li>
+							<li>Chooses actions, not just answers</li>
+							<li>Operates in a repeated loop</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: Plan -&gt; Act -&gt; Observe -&gt; Reflect loop graphic</div>
+					</section>
+					<section>
+						<h2>Harness vs Model</h2>
+						<div class="columns">
+							<div class="card">
+								<h3>Model</h3>
+								<p>The brain</p>
+								<ul>
+									<li>Generates</li>
+									<li>Reasons</li>
+								</ul>
+							</div>
+							<div class="card">
+								<h3>Harness</h3>
+								<p>The orchestration layer</p>
+								<ul>
+									<li>Assembles context</li>
+									<li>Invokes tools</li>
+									<li>Handles memory</li>
+									<li>Controls flow</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 3</span>
+						<h2>Tooling Layer</h2>
+						<p class="lead">Useful agents need structured ways to act beyond the chat box.</p>
+					</section>
+					<section>
+						<h2>Tools</h2>
+						<ul>
+							<li>APIs</li>
+							<li>Databases</li>
+							<li>Scripts and workflows</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: simple tool palette or systems map</div>
+					</section>
+					<section>
+						<h2>Skills</h2>
+						<ul>
+							<li>Reusable task patterns</li>
+							<li>Atomic</li>
+							<li>Reusable</li>
+							<li>Deterministic</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: skill template or workflow card examples</div>
+					</section>
+					<section>
+						<h2>Common Skill Examples</h2>
+						<div class="columns">
+							<div class="card">
+								<h3>skill-creator</h3>
+								<p>Turn a repeatable workflow into a reusable skill</p>
+							</div>
+							<div class="card">
+								<h3>memory</h3>
+								<p>Store facts, preferences, and repo knowledge for reuse</p>
+							</div>
+							<div class="card">
+								<h3>web-search</h3>
+								<p>Find current information, sources, and examples beyond the prompt</p>
+							</div>
+							<div class="card">
+								<h3>code-execution</h3>
+								<p>Run analysis, transform data, and verify results with real outputs</p>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h2>MCP</h2>
+						<ul>
+							<li>Standardizes model access to tools and data</li>
+							<li>Reduces one-off integrations</li>
+							<li>Often starts with safe data connections</li>
+						</ul>
+						<div class="image-placeholder">Placeholder: MCP architecture diagram</div>
+					</section>
+					<section>
+						<h2>Common MCP Examples</h2>
+						<div class="columns">
+							<div class="card">
+								<h3>PostgreSQL</h3>
+								<p>Query operational data with natural language or SQL assistance</p>
+							</div>
+							<div class="card">
+								<h3>BigQuery</h3>
+								<p>Explore large analytical datasets and warehouse tables</p>
+							</div>
+							<div class="card">
+								<h3>Snowflake</h3>
+								<p>Connect governed enterprise data for reporting and analysis</p>
+							</div>
+							<div class="card">
+								<h3>dbt or Sheets</h3>
+								<p>Work with transformation logic or lightweight business data sources</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 4</span>
+						<h2>Real Systems</h2>
+						<p class="lead">Ground the concepts by comparing how full agent systems are assembled in practice.</p>
+					</section>
+					<section>
+						<h2>OpenClaw and Hermes</h2>
+						<div class="columns">
+							<div class="card">
+								<h3>OpenClaw</h3>
+								<p>Overview and intended use</p>
+								<div class="image-placeholder">Logo or product screenshot</div>
+							</div>
+							<div class="card">
+								<h3>Hermes</h3>
+								<p>Overview and intended use</p>
+								<div class="image-placeholder">Logo or architecture screenshot</div>
+							</div>
+						</div>
+					</section>
+					<section>
+						<h2>Comparison Focus</h2>
+						<div class="compare-grid">
+							<div class="card">
+								<h3>Integration</h3>
+								<p>Integrated stack vs self-learning system</p>
+							</div>
+							<div class="card">
+								<h3>Skill Creation</h3>
+								<p>Manual authoring vs autonomous creation</p>
+							</div>
+							<div class="card">
+								<h3>Memory</h3>
+								<p>How each system stores and reuses context</p>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 5</span>
+						<h2>Demo</h2>
+						<p class="lead">Show one complete workflow from task input to actionable output.</p>
+					</section>
+					<section>
+						<h2>End-to-End Example</h2>
+						<div class="columns">
+							<div class="card">
+								<h3>Input</h3>
+								<p>Task, question, or dataset</p>
+							</div>
+							<div class="card">
+								<h3>Process</h3>
+								<p>Reasoning plus tool use</p>
+							</div>
+							<div class="card">
+								<h3>Output</h3>
+								<p>Actionable result</p>
+							</div>
+						</div>
+						<div class="image-placeholder">Placeholder: demo screenshot, workflow capture, or dataset/result visual</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<span class="kicker">Part 6</span>
+						<h2>Wrap-Up</h2>
+						<p class="lead">End with the system view, not the model alone.</p>
+					</section>
+					<section>
+						<h2>Key Takeaways</h2>
+						<ul>
+							<li>LLM does not equal complete system</li>
+							<li>Harness enables real-world use</li>
+							<li>Agents combine reasoning, tools, and memory</li>
+						</ul>
+					</section>
+					<section>
+						<h2>Q&amp;A</h2>
+						<p class="lead">Questions, practical use cases, and what to explore next.</p>
+					</section>
+				</section>
 			</div>
 		</div>
 
