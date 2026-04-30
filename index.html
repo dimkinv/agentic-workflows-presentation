@@ -85,6 +85,33 @@
 				align-items: start;
 			}
 
+			.session-flow-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 0.55rem;
+				align-items: stretch;
+			}
+
+			.session-flow-grid .card {
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-start;
+				gap: 10px;
+				min-height: 124px;
+				padding: 18px 20px;
+			}
+
+			.session-flow-grid .card h3 {
+				font-size: 0.68em;
+				line-height: 1.15;
+				margin-bottom: 0;
+			}
+
+			.session-flow-grid .card p {
+				font-size: 0.5em;
+				line-height: 1.25;
+				margin: 0;
+			}
+
 			.card {
 				padding: 0.9em 1em;
 				border: 1px solid rgba(15, 118, 110, 0.18);
@@ -108,6 +135,19 @@
 				letter-spacing: 0.08em;
 			}
 
+			.reveal .slides section .slide-image {
+				display: block;
+				max-width: 100%;
+				max-height: 300px;
+				width: auto;
+				height: auto;
+				margin-top: 1em;
+				margin-left: 0;
+				border: 1px solid rgba(15, 118, 110, 0.12);
+				border-radius: 18px;
+				box-shadow: 0 18px 40px rgba(22, 48, 43, 0.08);
+			}
+
 			.compare-grid {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -122,6 +162,10 @@
 			@media (max-width: 900px) {
 				.columns,
 				.compare-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.session-flow-grid {
 					grid-template-columns: 1fr;
 				}
 			}
@@ -139,7 +183,7 @@
 
 				<section>
 					<h2>Session Flow</h2>
-					<div class="columns">
+					<div class="columns session-flow-grid">
 						<div class="card">
 							<h3>1. Foundations</h3>
 							<p>What changed, context, limitations</p>
@@ -180,7 +224,11 @@
 							<li>LLMs as general language interfaces</li>
 							<li>Reasoning vs non-reasoning models</li>
 						</ul>
-						<div class="image-placeholder">Placeholder: timeline or simple model landscape visual</div>
+						<img
+							class="slide-image"
+							src="public/images/what-changed-in-ai.png"
+							alt="What changed in AI timeline and capability overview"
+						/>
 					</section>
 					<section>
 						<h2>Context and Limitations</h2>
@@ -189,7 +237,6 @@
 							<li>Hallucinations are a system risk</li>
 							<li>Base models are stateless</li>
 						</ul>
-						<div class="image-placeholder">Placeholder: context window diagram or failure modes visual</div>
 					</section>
 				</section>
 
@@ -206,7 +253,11 @@
 							<li>Chooses actions, not just answers</li>
 							<li>Operates in a repeated loop</li>
 						</ul>
-						<div class="image-placeholder">Placeholder: Plan -&gt; Act -&gt; Observe -&gt; Reflect loop graphic</div>
+						<img
+							class="slide-image"
+							src="public/images/agentic-flow.png"
+							alt="Plan, act, observe, reflect agent loop diagram"
+						/>
 					</section>
 					<section>
 						<h2>Harness vs Model</h2>
